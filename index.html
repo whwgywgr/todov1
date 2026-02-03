@@ -76,6 +76,48 @@
           </div>
           <div id="lists" class="lists" aria-live="polite"></div>
         </section>
+
+        <section class="panel snake-panel" aria-label="Snake game">
+          <div class="panel-header">
+            <div>
+              <h2>Snake</h2>
+              <p>Use arrow keys or WASD. Press Space to pause.</p>
+            </div>
+            <div class="panel-actions snake-actions">
+              <button id="snake-restart" class="ghost" type="button">
+                Restart
+              </button>
+            </div>
+          </div>
+          <div class="snake-meta">
+            <p class="snake-score">
+              Score: <span id="snake-score">0</span>
+            </p>
+            <p class="snake-status" id="snake-status">Running</p>
+          </div>
+          <div
+            id="snake-grid"
+            class="snake-grid"
+            role="grid"
+            aria-label="Snake game board"
+          ></div>
+          <div class="snake-controls" aria-label="Snake controls">
+            <button class="ghost snake-btn" data-dir="up" type="button">
+              Up
+            </button>
+            <div class="snake-row">
+              <button class="ghost snake-btn" data-dir="left" type="button">
+                Left
+              </button>
+              <button class="ghost snake-btn" data-dir="down" type="button">
+                Down
+              </button>
+              <button class="ghost snake-btn" data-dir="right" type="button">
+                Right
+              </button>
+            </div>
+          </div>
+        </section>
       </main>
     </div>
 
