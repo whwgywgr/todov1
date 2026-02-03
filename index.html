@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Layered Tasks</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">to-do list tools</p>
+          <h1>Layered lists for real work.</h1>
+          <p class="lede">
+            Create top-level lists, then drill into sub-lists for the details.
+          </p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-title">Today</p>
+          <p class="stat-value" id="today-label">Tuesday</p>
+          <p class="stat-sub">Keep it lean. Keep it moving.</p>
+        </div>
+      </header>
+
+      <main class="grid">
+        <section class="panel" aria-label="Create new list">
+          <div class="panel-header">
+            <h2>New list</h2>
+            <p>Add a headline task with nested steps.</p>
+          </div>
+          <form id="list-form" class="form">
+            <label class="field">
+              <span>List title</span>
+              <input
+                id="list-title"
+                type="text"
+                placeholder="Launch v2 marketing"
+                maxlength="60"
+                required
+              />
+            </label>
+            <label class="field">
+              <span>Optional color tag</span>
+              <input
+                id="list-color"
+                type="text"
+                placeholder="e.g. Coral, Moss, Ink"
+                maxlength="16"
+              />
+            </label>
+            <button class="primary" type="submit">Create list</button>
+          </form>
+          <div class="tips">
+            <p>Tip: Add a few sub-items to make each list actionable.</p>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="Lists">
+          <div class="panel-header">
+            <h2>Your lists</h2>
+            <div class="panel-actions">
+              <button id="collapse-all" class="ghost" type="button">
+                Collapse all
+              </button>
+              <button id="expand-all" class="ghost" type="button">
+                Expand all
+              </button>
+            </div>
+          </div>
+          <div id="lists" class="lists" aria-live="polite"></div>
+        </section>
+      </main>
+    </div>
+
+    <template id="list-template">
+      <article class="list-card">
+        <header class="list-header">
+          <div>
+            <p class="list-tag"></p>
+            <h3 class="list-title"></h3>
+            <p class="list-meta"></p>
+          </div>
+          <div class="list-controls">
+            <button class="ghost toggle" type="button">Collapse</button>
+            <button class="ghost delete" type="button">Delete</button>
+          </div>
+        </header>
+        <form class="sub-form">
+          <input
+            class="sub-input"
+            type="text"
+            placeholder="Add a sub-task"
+            maxlength="80"
+            required
+          />
+          <button class="primary" type="submit">Add</button>
+        </form>
+        <ul class="sub-list"></ul>
+      </article>
+    </template>
+
+    <template id="sub-template">
+      <li class="sub-item">
+        <label class="sub-check">
+          <input type="checkbox" />
+          <span class="sub-text"></span>
+        </label>
+        <button class="ghost remove" type="button">Remove</button>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
